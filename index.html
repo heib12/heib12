@@ -448,6 +448,25 @@
         grid-template-columns: 1fr;
       }
     }
+  
+    #worldLangSelect {
+      background: #070b14;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 9px;
+      padding: 0.42rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      max-width: 220px;
+    }
+    #worldLangSelect:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
   </style>
 </head>
 <body>
@@ -457,7 +476,7 @@
     <div class="lang-bar">
       <div class="lang-label">
         <span>🌍</span>
-        <span>اختر لغتك (يدعم جميع لغات العالم):</span>
+        <span>اختر لغتك (88+ لغة من لغات العالم):</span>
       </div>
       <div class="lang-controls">
         <button class="quick-lang-btn active" onclick="changeLanguage('ar', 'rtl', this)">العربية</button>
@@ -469,7 +488,98 @@
         <button class="quick-lang-btn" onclick="changeLanguage('de', 'ltr', this)">Deutsch</button>
         <button class="quick-lang-btn" onclick="changeLanguage('ru', 'ltr', this)">Русский</button>
         <button class="quick-lang-btn" onclick="changeLanguage('zh-CN', 'ltr', this)">中文</button>
-        <div id="google_translate_element" title="All World Languages"></div>
+        
+        <select id="worldLangSelect" aria-label="Choose Language" onchange="onSelectWorldLang(this.value)">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="he">עברית</option>
+          <option value="tr">Türkçe</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+          <option value="ru">Русский</option>
+          <option value="zh-CN">中文 (简体)</option>
+          <option value="zh-TW">中文 (繁體)</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ur">اردو</option>
+          <option value="fa">فارسی</option>
+          <option value="pt">Português</option>
+          <option value="it">Italiano</option>
+          <option value="nl">Nederlands</option>
+          <option value="pl">Polski</option>
+          <option value="uk">Українська</option>
+          <option value="sv">Svenska</option>
+          <option value="no">Norsk</option>
+          <option value="da">Dansk</option>
+          <option value="fi">Suomi</option>
+          <option value="el">Ελληνικά</option>
+          <option value="cs">Čeština</option>
+          <option value="ro">Română</option>
+          <option value="hu">Magyar</option>
+          <option value="th">ไทย</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="ms">Bahasa Melayu</option>
+          <option value="bn">বাংলা</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+          <option value="mr">मराठी</option>
+          <option value="gu">ગુજરાતી</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="ml">മലയാളം</option>
+          <option value="pa">ਪੰਜਾਬੀ</option>
+          <option value="sw">Kiswahili</option>
+          <option value="am">አማርኛ</option>
+          <option value="ha">Hausa</option>
+          <option value="yo">Yorùbá</option>
+          <option value="ig">Igbo</option>
+          <option value="zu">isiZulu</option>
+          <option value="af">Afrikaans</option>
+          <option value="sq">Shqip</option>
+          <option value="hy">Հայերեն</option>
+          <option value="az">Azərbaycan</option>
+          <option value="eu">Euskara</option>
+          <option value="be">Беларуская</option>
+          <option value="bs">Bosanski</option>
+          <option value="bg">Български</option>
+          <option value="ca">Català</option>
+          <option value="hr">Hrvatski</option>
+          <option value="et">Eesti</option>
+          <option value="tl">Filipino</option>
+          <option value="ka">ქართული</option>
+          <option value="gl">Galego</option>
+          <option value="is">Íslenska</option>
+          <option value="ga">Gaeilge</option>
+          <option value="kk">Қазақ тілі</option>
+          <option value="km">ខ្មែរ</option>
+          <option value="ky">Кыргызча</option>
+          <option value="lo">ລາວ</option>
+          <option value="lv">Latviešu</option>
+          <option value="lt">Lietuvių</option>
+          <option value="lb">Lëtzebuergesch</option>
+          <option value="mk">Македонски</option>
+          <option value="mg">Malagasy</option>
+          <option value="mt">Malti</option>
+          <option value="mi">Te Reo Māori</option>
+          <option value="mn">Монгол</option>
+          <option value="my">မြန်မာ</option>
+          <option value="ne">नेपाली</option>
+          <option value="ps">پښتو</option>
+          <option value="sr">Српски</option>
+          <option value="si">සිංහල</option>
+          <option value="sk">Slovenčina</option>
+          <option value="sl">Slovenščina</option>
+          <option value="so">Soomaali</option>
+          <option value="su">Basa Sunda</option>
+          <option value="tg">Тоҷикӣ</option>
+          <option value="uz">Oʻzbek</option>
+          <option value="cy">Cymraeg</option>
+          <option value="yi">ייִדיש</option>
+        </select>
+
+        <div id="google_translate_element" style="display:none;" title="All World Languages"></div>
       </div>
     </div>
 
@@ -519,7 +629,7 @@
           <p>منصة تمنح كل مستخدم مساراً ورابطاً مخصصاً وفريداً لإدارة ومشاركة حضوره الرقمي بمرونة.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/A-platform-that-provides-each-user-with-their-own-unique-path-and-link./" target="_blank" rel="noopener noreferrer">فتح المنصة ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/A-platform-that-provides-each-user-with-their-own-unique-path-and-link./" target="_blank" rel="noopener noreferrer">فتح المنصة ↗</a>
         </div>
       </article>
 
@@ -535,7 +645,7 @@
           <p>بيئة هندسة ومعالجة صوتية متطورة عبر المتصفح لتحرير وتحسين المقاطع الصوتية باحترافية.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/Al-Amwaj-Professional-Studio/" target="_blank" rel="noopener noreferrer">فتح الاستوديو ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/Al-Amwaj-Professional-Studio/" target="_blank" rel="noopener noreferrer">فتح الاستوديو ↗</a>
         </div>
       </article>
 
@@ -551,7 +661,7 @@
           <p>البوابة الرسمية التي تجمع حسابات ومنصات البث الموسيقي للأعمال الفنية والمقطوعات الأصلية.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/Links-to-the-artist-Salh-Alheib-Klel/" target="_blank" rel="noopener noreferrer">زيارة الصفحة ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/Links-to-the-artist-Salh-Alheib-Klel/" target="_blank" rel="noopener noreferrer">زيارة الصفحة ↗</a>
         </div>
       </article>
 
@@ -567,7 +677,7 @@
           <p>منصة ويب تفاعلية ضمن منظومة مشاريع Heib12 الرقمية لتقديم الأدوات والخدمات السريعة.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/heib12100/" target="_blank" rel="noopener noreferrer">فتح المنصة ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/heib12100/" target="_blank" rel="noopener noreferrer">فتح المنصة ↗</a>
         </div>
       </article>
 
@@ -583,7 +693,7 @@
           <p>بوابة معرفية تستعرض تضاريس وبيانات القارة القطبية الجنوبية بأسلوب بصري تفاعلي.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/Antarctica/" target="_blank" rel="noopener noreferrer">استكشاف البوابة ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/Antarctica/" target="_blank" rel="noopener noreferrer">استكشاف البوابة ↗</a>
         </div>
       </article>
 
@@ -599,7 +709,7 @@
           <p>أداة متكاملة لتعبئة وتعديل مستندات ونماذج PDF مباشرة داخل المتصفح دون الحاجة لبرامج خارجية.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/heib12---Global-PDF-Form-Editor/" target="_blank" rel="noopener noreferrer">فتح المحرر ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/heib12---Global-PDF-Form-Editor/" target="_blank" rel="noopener noreferrer">فتح المحرر ↗</a>
         </div>
       </article>
 
@@ -615,7 +725,7 @@
           <p>منصة تفاعلية لقياس الذكاء والقدرات التحليلية عبر اختبارات مصممة بدقة ونتائج فورية.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/Smart-and-Analytical-Testing-Platform-Test-Your-Intelligence/" target="_blank" rel="noopener noreferrer">بدء الاختبار ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/Smart-and-Analytical-Testing-Platform-Test-Your-Intelligence/" target="_blank" rel="noopener noreferrer">بدء الاختبار ↗</a>
         </div>
       </article>
 
@@ -631,7 +741,7 @@
           <p>تجربة تفاعلية لرصد الفضاء والأجرام السماوية ومتابعة البيانات الفلكية في واجهة عصرية.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/Space-Observation-Station/" target="_blank" rel="noopener noreferrer">دخول المحطة ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/Space-Observation-Station/" target="_blank" rel="noopener noreferrer">دخول المحطة ↗</a>
         </div>
       </article>
 
@@ -647,7 +757,7 @@
           <p>أداة معالجة صوتية لفصل وعزل الصوت البشري عن الموسيقى مع إمكانية تنزيل الملف الناتج مباشرة.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/Human-voice-remover-with-download/" target="_blank" rel="noopener noreferrer">تشغيل الأداة ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/Human-voice-remover-with-download/" target="_blank" rel="noopener noreferrer">تشغيل الأداة ↗</a>
         </div>
       </article>
 
@@ -663,7 +773,7 @@
           <p>محرك بحث فائق السرعة يفهرس 116,969 رمزاً وتصنيفاً صناعياً بدقة واستجابة فورية.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/Unified-Sovereign-Search-Engine-and-Catalog-116-969-industrial-codes-/" target="_blank" rel="noopener noreferrer">فتح الفهرس ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/Unified-Sovereign-Search-Engine-and-Catalog-116-969-industrial-codes-/" target="_blank" rel="noopener noreferrer">فتح الفهرس ↗</a>
         </div>
       </article>
 
@@ -679,7 +789,7 @@
           <p>نظام محفظة رقمية متكاملة لإدارة الرصيد والمعاملات المالية بواجهة آمنة وسهلة الاستخدام.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/Heib12-Integrated-E-Wallet/" target="_blank" rel="noopener noreferrer">فتح المحفظة ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/Heib12-Integrated-E-Wallet/" target="_blank" rel="noopener noreferrer">فتح المحفظة ↗</a>
         </div>
       </article>
 
@@ -695,7 +805,7 @@
           <p>أداة دقيقة وسريعة لتحويل العملات العالمية وحساب أسعار الصرف بواجهة واضحة ومباشرة.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/Currency-Converter/" target="_blank" rel="noopener noreferrer">فتح المحوّل ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/Currency-Converter/" target="_blank" rel="noopener noreferrer">فتح المحوّل ↗</a>
         </div>
       </article>
 
@@ -711,7 +821,7 @@
           <p>مرجع طبي رقمي منظم يقدم معلومات موثوقة ومبسطة حول الحالات الصحية والمصطلحات الطبية.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/Comprehensive-Medical-Encyclopedia/" target="_blank" rel="noopener noreferrer">تصفح الموسوعة ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/Comprehensive-Medical-Encyclopedia/" target="_blank" rel="noopener noreferrer">تصفح الموسوعة ↗</a>
         </div>
       </article>
 
@@ -727,7 +837,7 @@
           <p>محرك بحث ويب سريع وخفيف للوصول المباشر إلى المعلومات والنتائج من واجهة واحدة.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/heib12-Search-here---search-engine/" target="_blank" rel="noopener noreferrer">ابدأ البحث ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/heib12-Search-here---search-engine/" target="_blank" rel="noopener noreferrer">ابدأ البحث ↗</a>
         </div>
       </article>
 
@@ -759,7 +869,7 @@
           <p>بيئة تحرير ذكية مدعومة بتقنيات الذكاء الاصطناعي لصياغة وتنسيق النصوص والأفكار بسرعة.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/Smart-Editor-Platform-Gemini-/" target="_blank" rel="noopener noreferrer">فتح المحرر ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/Smart-Editor-Platform-Gemini-/" target="_blank" rel="noopener noreferrer">فتح المحرر ↗</a>
         </div>
       </article>
 
@@ -775,7 +885,7 @@
           <p>محاكاة بصرية وهندسية تفاعلية لاستكشاف التناظر الكوني والدوائر النجمية في المتصفح.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/Concentric-Circles-Cosmic-Star-Lab/" target="_blank" rel="noopener noreferrer">دخول المختبر ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/Concentric-Circles-Cosmic-Star-Lab/" target="_blank" rel="noopener noreferrer">دخول المختبر ↗</a>
         </div>
       </article>
 
@@ -791,7 +901,7 @@
           <p>استوديو متكامل لإنتاج وتجربة الألحان والمؤثرات الموسيقية باستخدام أدوات الذكاء الاصطناعي.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/AI-Music-Studio8900/" target="_blank" rel="noopener noreferrer">فتح الاستوديو ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/AI-Music-Studio8900/" target="_blank" rel="noopener noreferrer">فتح الاستوديو ↗</a>
         </div>
       </article>
 
@@ -807,7 +917,7 @@
           <p>منصة ميسّرة للاستماع إلى تلاوات القرآن الكريم وتحميل السور بجودة عالية وواجهة هادئة.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/The-Holy-Quran-Download-and-Listen/" target="_blank" rel="noopener noreferrer">فتح المنصة ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/The-Holy-Quran-Download-and-Listen/" target="_blank" rel="noopener noreferrer">فتح المنصة ↗</a>
         </div>
       </article>
 
@@ -823,7 +933,7 @@
           <p>دليل صحي متكامل يغطي التغذية السليمة، الوقاية من الأمراض، والعناية بصحة الأطفال.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/Health-Your-Guide-to-Diseases-Nutrition-and-Children-s-Health/" target="_blank" rel="noopener noreferrer">تصفح الدليل ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/Health-Your-Guide-to-Diseases-Nutrition-and-Children-s-Health/" target="_blank" rel="noopener noreferrer">تصفح الدليل ↗</a>
         </div>
       </article>
 
@@ -839,7 +949,7 @@
           <p>محرر برمجي يعمل مباشرة في المتصفح لكتابة واختبار ومعاينة الأكواد البرمجية بسهولة.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/An-intelligent-code-editor-for-everyone/" target="_blank" rel="noopener noreferrer">فتح المحرر ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/An-intelligent-code-editor-for-everyone/" target="_blank" rel="noopener noreferrer">فتح المحرر ↗</a>
         </div>
       </article>
 
@@ -855,7 +965,7 @@
           <p>أداة شاملة لتحويل الفيديو إلى صوت وتقليل حجم الملفات وتعديل الصور والفيديو محلياً على جهازك.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/Convert-video-to-audio-reduce-file-size-and-edit-videos-and-photos-all-right-on-your-device./" target="_blank" rel="noopener noreferrer">تشغيل الأداة ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/Convert-video-to-audio-reduce-file-size-and-edit-videos-and-photos-all-right-on-your-device./" target="_blank" rel="noopener noreferrer">تشغيل الأداة ↗</a>
         </div>
       </article>
 
@@ -871,7 +981,7 @@
           <p>مختبر وسائط متكامل لاستخراج صوت MP3 وضغط وتحويل الصور ومعالجة ملفات الصوت والفيديو.</p>
         </div>
         <div class="card-footer">
-          <a class="visit-btn" href="https://alfr33.github.io/MP3-Audio-Extractor-Video-Audio-Laboratory-image-processorCompress-and-convert-image/" target="_blank" rel="noopener noreferrer">دخول المختبر ↗</a>
+          <a class="visit-btn" href="https://heib12.github.io/MP3-Audio-Extractor-Video-Audio-Laboratory-image-processorCompress-and-convert-image/" target="_blank" rel="noopener noreferrer">دخول المختبر ↗</a>
         </div>
       </article>
 
@@ -882,7 +992,7 @@
     </div>
 
     <footer>
-      <p>جميع الحقوق محفوظة &copy; 2026 — بوابة مشاريع <a class="notranslate" href="https://github.com/ALFR33" target="_blank" rel="noopener noreferrer">heib12</a></p>
+      <p>جميع الحقوق محفوظة &copy; 2026 — بوابة مشاريع <a class="notranslate" href="https://github.com/heib12" target="_blank" rel="noopener noreferrer">heib12</a></p>
     </footer>
   </div>
 
@@ -1003,6 +1113,48 @@
       }
     });
   </script>
+<script>
+
+    function onSelectWorldLang(langCode) {
+      const rtlList = ['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'ug', 'yi'];
+      const base = (langCode || 'ar').split('-')[0].toLowerCase();
+      document.documentElement.setAttribute('dir', rtlList.includes(base) ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', langCode);
+
+      document.querySelectorAll('.quick-lang-btn').forEach(b => b.classList.remove('active'));
+      const matchingBtn = Array.from(document.querySelectorAll('.quick-lang-btn')).find(b => {
+        const attr = b.getAttribute('onclick') || '';
+        return attr.includes(`'${langCode}'`);
+      });
+      if (matchingBtn) matchingBtn.classList.add('active');
+
+      const combo = document.querySelector('.goog-te-combo');
+      if (langCode === 'ar') {
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+        if (combo) {
+          combo.value = 'ar';
+          combo.dispatchEvent(new Event('change'));
+        }
+        return;
+      }
+
+      if (combo) {
+        combo.value = langCode;
+        combo.dispatchEvent(new Event('change'));
+      } else {
+        document.cookie = `googtrans=/ar/${langCode}; path=/`;
+        location.reload();
+      }
+    }
+
+    const originalChangeLanguage = changeLanguage;
+    changeLanguage = function(langCode, dir, btnEl) {
+      const sel = document.getElementById('worldLangSelect');
+      if (sel) sel.value = langCode;
+      originalChangeLanguage(langCode, dir, btnEl);
+    };
+
+</script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
