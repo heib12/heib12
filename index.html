@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="xb0gaUyA6te4dak21GTM0oFul7v18bDIp-LyLKwJ9E8" />
+  <meta name="google-site-verification" content="sgwz3vy5firu" />
+  <meta name="google-site-verification" content="gv-kz7qhi2icebvio.dv.googlehosted.com" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>heib12 Global Portal | بوابة مشاريع ومنصات heib12</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -449,7 +451,7 @@
         grid-template-columns: 1fr;
       }
     }
-  
+
     #worldLangSelect {
       background: #070b14;
       color: #f8fafc;
@@ -467,7 +469,6 @@
       border-color: var(--accent-primary);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
-
   </style>
 </head>
 <body>
@@ -489,7 +490,7 @@
         <button class="quick-lang-btn" onclick="changeLanguage('de', 'ltr', this)">Deutsch</button>
         <button class="quick-lang-btn" onclick="changeLanguage('ru', 'ltr', this)">Русский</button>
         <button class="quick-lang-btn" onclick="changeLanguage('zh-CN', 'ltr', this)">中文</button>
-        
+
         <select id="worldLangSelect" aria-label="Choose Language" onchange="onSelectWorldLang(this.value)">
           <option value="ar">العربية</option>
           <option value="en">English</option>
@@ -1114,8 +1115,7 @@
       }
     });
   </script>
-<script>
-
+  <script>
     function onSelectWorldLang(langCode) {
       const rtlList = ['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'ug', 'yi'];
       const base = (langCode || 'ar').split('-')[0].toLowerCase();
@@ -1154,8 +1154,7 @@
       if (sel) sel.value = langCode;
       originalChangeLanguage(langCode, dir, btnEl);
     };
-
-</script>
+  </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
