@@ -1,38 +1,46 @@
-# ALFR33 — Official Developer Profile & Technical Identity
+# Heib12 — Official Developer Profile & Technical Identity
 
-**ALFR33** (`alfr33`) is the official technical identifier and software development handle owned and maintained by **Salh Alheib Klel (صالح الهيب كليل)**.
+**Heib12** (`heib12`, formerly `ALFR33`) is the official technical identifier and software development hub owned and maintained by **Salh Alheib Klel (صالح الهيب كليل)**.
 
 ---
 
 ## Identity & Verification
-- **Developer / Creator:** Salh Alheib Klel
-- **Technical Handle:** `ALFR33`
+- **Developer / Creator:** Salh Alheib Klel (صالح الهيب كليل)
+- **Technical Handle:** `heib12` (Legacy handle: `ALFR33`)
 - **Official Web Hub:** [heib12.com](https://heib12.com)
-- **GitHub Pages Portfolio:** [alfr33.github.io](https://alfr33.github.io)
-- **Profile Page:** [alfr33.github.io/alfr33](https://alfr33.github.io/alfr33/)
+- **GitHub Profile:** [github.com/heib12](https://github.com/heib12)
+- **GitHub Pages Portfolio:** [heib12.github.io](https://heib12.github.io)
+- **Developer Profile Page:** [heib12.github.io/heib12](https://heib12.github.io/heib12/)
+- **AI & Audio Engineering Portfolio:** [heib12.github.io/salh.alheib.klel](https://heib12.github.io/salh.alheib.klel/)
+- **Hugging Face Dataset Hub:** [huggingface.co/alasod86/salh-alheib-ai-hub](https://huggingface.co/alasod86/salh-alheib-ai-hub)
 
 ---
 
-## Projects & Engineering Tools
+## All Projects & Live Web Applications
 
-### 1. Programming Languages & Systems
-- **[heib12-lang](https://github.com/ALFR33/heib12-lang):** Custom programming language and `heib12 OS & Language Studio` environment with interpreter, playground, and formal citation metadata (`CITATION.cff`).
+### 1. Programming Languages, Compilers & Developer Systems
+- **[heib12-lang (Source Code & Documentation)](https://github.com/heib12/heib12-lang)** — Custom programming language and `heib12 OS & Language Studio` specification with formal citation metadata (`CITATION.cff`).
+- **[heib12-lang Interactive Playground & Interpreter](https://heib12.github.io/heib12-lang/)** — Live browser-based interpreter and playground for testing `heib12-lang` code.
+- **Heib12 Universal Code Transpiler** — Code transpilation and conversion utility across programming formats and targets.
 
-### 2. Audio & Studio Tools
-- **Al-Amwaj Professional Studio & DSP Mastering:** Browser-based audio processing and mastering utilities engineered for live mic input, EQ, compression, and WAV export.
-- **Audio Echo & Noise Removal Utilities:** Standalone browser tools for audio cleanup and inspection.
+### 2. Audio Production & Studio Engineering
+- **[Al-Amwaj Professional Studio](https://heib12.github.io/Al-Amwaj-Professional-Studio/)** — Browser-based audio production, studio workflow, and DSP mastering environment.
+- **[AI & Audio Engineering Portfolio](https://heib12.github.io/salh.alheib.klel/)** — Technical showcase for audio engineering, DSP utilities, and AI experiments.
+- **Audio Echo & Noise Removal Utilities** — Standalone client-side browser tools for audio cleanup and inspection hosted on `heib12.github.io`.
 
-### 3. Web Applications, Search & Document Utilities
-- **Unified Sovereign Search Engine & Catalog:** Search and catalog utility covering industrial codes (`116,969` industrial codes).
-- **heib12 Global PDF Form Editor:** Browser-based PDF form editing tool.
-- **Smart & Analytical Testing Platform:** Interactive analytical testing platform (`Test Your Intelligence`).
-- **Link-Checking & Security Utilities:** Web and mobile security/link inspection tools (`com.heib12.shield` / browser checkers).
-- **Multilingual Terrain & Regional Portals:** Web portals covering Marie Byrd Land and Mount Byrd terrain research.
+### 3. Enterprise Search, PDF, Media & Analytical Platforms
+- **[Unified Sovereign Search Engine & Catalog (116,969 Industrial Codes)](https://heib12.github.io/Unified-Sovereign-Search-Engine-and-Catalog-116-969-industrial-codes-/)** — High-speed browser search engine and structured industrial code catalog.
+- **[heib12 Global PDF Form Editor](https://heib12.github.io/heib12---Global-PDF-Form-Editor/)** — Client-side interactive PDF form editor and document utility.
+- **[Smart & Analytical Testing Platform (Test Your Intelligence)](https://heib12.github.io/Smart-and-Analytical-Testing-Platform-Test-Your-Intelligence/)** — Interactive cognitive and analytical assessment web platform.
+- **Image-size Tool** — Browser utility for image sizing, inspection, and optimization.
 
-### 4. Datasets & AI Hub
-- **Hugging Face Hub (`alasod86`):** Datasets and AI/audio engineering resources including `alasod86/salh-alheib-ai-hub`.
+### 4. Wallets, Health, Security & Specialized Portals
+- **Heib12-Integrated-E-Wallet** — Digital wallet interface and account/balance workflow integration.
+- **Smart Health Assistant** — Interactive health guidance and tracking web utility.
+- **Link-Checking & Security Utilities (`com.heib12.shield`)** — Browser link-safety checkers and Android Kotlin security application architecture.
+- **Multilingual Terrain & Regional Portals** — Interactive web portals covering Marie Byrd Land and Mount Byrd terrain research.
 
 ---
 
 ## Ownership & Attribution
-All repositories, source code, single-file web tools, and technical documentation published under `github.com/ALFR33` and `alfr33.github.io` are authored and managed by **Salh Alheib Klel**, unless explicitly stated otherwise in individual repository licenses.
+All repositories, source code, single-file HTML/CSS/JS web applications, and technical documentation published under `github.com/heib12`, `heib12.github.io`, and `heib12.com` are authored and managed by **Salh Alheib Klel**, unless explicitly stated otherwise in individual repository licenses.
