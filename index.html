@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة مشاريع ومنصات ALFR33 | صالح الهيب كليل</title>
+  <title>heib12 Global Portal | بوابة مشاريع ومنصات heib12</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
@@ -41,10 +41,93 @@
       overflow-x: hidden;
     }
 
+    /* Hide default Google Translate top banner cleanly */
+    .goog-te-banner-frame.skiptranslate,
+    body > .skiptranslate {
+      display: none !important;
+    }
+    body {
+      top: 0px !important;
+    }
+
     .container {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 2.5rem 1.5rem 4rem;
+      padding: 1.75rem 1.5rem 4rem;
+    }
+
+    /* Global Language Bar */
+    .lang-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      background: rgba(13, 20, 36, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 16px;
+      padding: 0.75rem 1.25rem;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .lang-label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .lang-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .quick-lang-btn {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quick-lang-btn:hover,
+    .quick-lang-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    #google_translate_element select {
+      background: #070b14;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 9px;
+      padding: 0.4rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .goog-te-gadget {
+      font-family: inherit !important;
+      font-size: 0 !important;
+      color: transparent !important;
+    }
+    .goog-te-gadget span,
+    .goog-logo-link {
+      display: none !important;
     }
 
     /* Header / Hero */
@@ -137,6 +220,10 @@
       outline: none;
     }
 
+    [dir="ltr"] .search-box input {
+      padding: 0.95rem 1.25rem 0.95rem 3rem;
+    }
+
     .search-box input:focus {
       border-color: var(--accent-primary);
       box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.14);
@@ -150,6 +237,11 @@
       color: var(--text-muted);
       pointer-events: none;
       font-size: 1.1rem;
+    }
+
+    [dir="ltr"] .search-icon {
+      right: auto;
+      left: 1.05rem;
     }
 
     .filter-tabs {
@@ -269,7 +361,7 @@
       font-size: 0.82rem;
       color: #7dd3fc;
       direction: ltr;
-      text-align: right;
+      text-align: inherit;
       margin-bottom: 0.65rem;
       font-weight: 600;
       opacity: 0.9;
@@ -341,9 +433,13 @@
       font-weight: 700;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
       .container {
-        padding: 1.25rem 1rem 3rem;
+        padding: 1.15rem 1rem 3rem;
+      }
+      .lang-bar {
+        justify-content: center;
+        text-align: center;
       }
       header {
         padding: 2rem 1rem;
@@ -356,10 +452,31 @@
 </head>
 <body>
   <div class="container">
+
+    <!-- Universal Multilingual Switcher (+130 World Languages) -->
+    <div class="lang-bar">
+      <div class="lang-label">
+        <span>🌍</span>
+        <span>اختر لغتك (يدعم جميع لغات العالم):</span>
+      </div>
+      <div class="lang-controls">
+        <button class="quick-lang-btn active" onclick="changeLanguage('ar', 'rtl', this)">العربية</button>
+        <button class="quick-lang-btn" onclick="changeLanguage('en', 'ltr', this)">English</button>
+        <button class="quick-lang-btn" onclick="changeLanguage('he', 'rtl', this)">עברית</button>
+        <button class="quick-lang-btn" onclick="changeLanguage('tr', 'ltr', this)">Türkçe</button>
+        <button class="quick-lang-btn" onclick="changeLanguage('fr', 'ltr', this)">Français</button>
+        <button class="quick-lang-btn" onclick="changeLanguage('es', 'ltr', this)">Español</button>
+        <button class="quick-lang-btn" onclick="changeLanguage('de', 'ltr', this)">Deutsch</button>
+        <button class="quick-lang-btn" onclick="changeLanguage('ru', 'ltr', this)">Русский</button>
+        <button class="quick-lang-btn" onclick="changeLanguage('zh-CN', 'ltr', this)">中文</button>
+        <div id="google_translate_element" title="All World Languages"></div>
+      </div>
+    </div>
+
     <header>
       <div class="status-pill">
         <span class="status-dot"></span>
-        <span>منظومة ALFR33 الرقمية الموحدة</span>
+        <span>منظومة heib12 الرقمية الموحدة</span>
       </div>
       <h1>بوابة المشاريع والمنصات الذكية</h1>
       <p class="subtitle">
@@ -398,7 +515,7 @@
             <span class="card-category">البرمجة والأدوات</span>
           </div>
           <h2>منصة المسارات والروابط الفريدة للمستخدمين</h2>
-          <div class="en-title">Unique Path & Link Platform</div>
+          <div class="en-title notranslate">Unique Path & Link Platform</div>
           <p>منصة تمنح كل مستخدم مساراً ورابطاً مخصصاً وفريداً لإدارة ومشاركة حضوره الرقمي بمرونة.</p>
         </div>
         <div class="card-footer">
@@ -414,7 +531,7 @@
             <span class="card-category">الصوتيات والموسيقى</span>
           </div>
           <h2>استوديو الأمواج الاحترافي</h2>
-          <div class="en-title">Al-Amwaj Professional Studio</div>
+          <div class="en-title notranslate">Al-Amwaj Professional Studio</div>
           <p>بيئة هندسة ومعالجة صوتية متطورة عبر المتصفح لتحرير وتحسين المقاطع الصوتية باحترافية.</p>
         </div>
         <div class="card-footer">
@@ -430,7 +547,7 @@
             <span class="card-category">الفن والروابط الرسمية</span>
           </div>
           <h2>روابط الفنان صالح الهيب كليل</h2>
-          <div class="en-title">Links to the Artist Salh Alheib Klel</div>
+          <div class="en-title notranslate">Links to the Artist Salh Alheib Klel</div>
           <p>البوابة الرسمية التي تجمع حسابات ومنصات البث الموسيقي للأعمال الفنية والمقطوعات الأصلية.</p>
         </div>
         <div class="card-footer">
@@ -446,7 +563,7 @@
             <span class="card-category">البرمجة والأدوات</span>
           </div>
           <h2>منصة Heib12100</h2>
-          <div class="en-title">heib12100 Platform</div>
+          <div class="en-title notranslate">heib12100 Platform</div>
           <p>منصة ويب تفاعلية ضمن منظومة مشاريع Heib12 الرقمية لتقديم الأدوات والخدمات السريعة.</p>
         </div>
         <div class="card-footer">
@@ -462,7 +579,7 @@
             <span class="card-category">المعرفة والصحة والفضاء</span>
           </div>
           <h2>بوابة القارة القطبية الجنوبية</h2>
-          <div class="en-title">Antarctica Research & Terrain Portal</div>
+          <div class="en-title notranslate">Antarctica Research & Terrain Portal</div>
           <p>بوابة معرفية تستعرض تضاريس وبيانات القارة القطبية الجنوبية بأسلوب بصري تفاعلي.</p>
         </div>
         <div class="card-footer">
@@ -478,7 +595,7 @@
             <span class="card-category">البرمجة والأدوات</span>
           </div>
           <h2>محرر نماذج PDF العالمي</h2>
-          <div class="en-title">heib12 Global PDF Form Editor</div>
+          <div class="en-title notranslate">heib12 Global PDF Form Editor</div>
           <p>أداة متكاملة لتعبئة وتعديل مستندات ونماذج PDF مباشرة داخل المتصفح دون الحاجة لبرامج خارجية.</p>
         </div>
         <div class="card-footer">
@@ -494,7 +611,7 @@
             <span class="card-category">المعرفة والصحة والفضاء</span>
           </div>
           <h2>منصة الاختبارات الذكية والتحليلية</h2>
-          <div class="en-title">Smart & Analytical Testing Platform</div>
+          <div class="en-title notranslate">Smart & Analytical Testing Platform</div>
           <p>منصة تفاعلية لقياس الذكاء والقدرات التحليلية عبر اختبارات مصممة بدقة ونتائج فورية.</p>
         </div>
         <div class="card-footer">
@@ -510,7 +627,7 @@
             <span class="card-category">المعرفة والصحة والفضاء</span>
           </div>
           <h2>محطة رصد الفضاء</h2>
-          <div class="en-title">Space Observation Station</div>
+          <div class="en-title notranslate">Space Observation Station</div>
           <p>تجربة تفاعلية لرصد الفضاء والأجرام السماوية ومتابعة البيانات الفلكية في واجهة عصرية.</p>
         </div>
         <div class="card-footer">
@@ -526,7 +643,7 @@
             <span class="card-category">الصوتيات والموسيقى</span>
           </div>
           <h2>عازل الصوت البشري مع التحميل</h2>
-          <div class="en-title">Human Voice Remover with Download</div>
+          <div class="en-title notranslate">Human Voice Remover with Download</div>
           <p>أداة معالجة صوتية لفصل وعزل الصوت البشري عن الموسيقى مع إمكانية تنزيل الملف الناتج مباشرة.</p>
         </div>
         <div class="card-footer">
@@ -542,7 +659,7 @@
             <span class="card-category">البحث والمال</span>
           </div>
           <h2>محرك البحث الموحد والفهرس الصناعي</h2>
-          <div class="en-title">Unified Sovereign Search Engine (116,969 Codes)</div>
+          <div class="en-title notranslate">Unified Sovereign Search Engine (116,969 Codes)</div>
           <p>محرك بحث فائق السرعة يفهرس 116,969 رمزاً وتصنيفاً صناعياً بدقة واستجابة فورية.</p>
         </div>
         <div class="card-footer">
@@ -558,7 +675,7 @@
             <span class="card-category">البحث والمال</span>
           </div>
           <h2>المحفظة الإلكترونية المتكاملة</h2>
-          <div class="en-title">Heib12 Integrated E-Wallet</div>
+          <div class="en-title notranslate">Heib12 Integrated E-Wallet</div>
           <p>نظام محفظة رقمية متكاملة لإدارة الرصيد والمعاملات المالية بواجهة آمنة وسهلة الاستخدام.</p>
         </div>
         <div class="card-footer">
@@ -574,7 +691,7 @@
             <span class="card-category">البحث والمال</span>
           </div>
           <h2>محوّل العملات الفوري</h2>
-          <div class="en-title">Currency Converter</div>
+          <div class="en-title notranslate">Currency Converter</div>
           <p>أداة دقيقة وسريعة لتحويل العملات العالمية وحساب أسعار الصرف بواجهة واضحة ومباشرة.</p>
         </div>
         <div class="card-footer">
@@ -590,7 +707,7 @@
             <span class="card-category">المعرفة والصحة والفضاء</span>
           </div>
           <h2>الموسوعة الطبية الشاملة</h2>
-          <div class="en-title">Comprehensive Medical Encyclopedia</div>
+          <div class="en-title notranslate">Comprehensive Medical Encyclopedia</div>
           <p>مرجع طبي رقمي منظم يقدم معلومات موثوقة ومبسطة حول الحالات الصحية والمصطلحات الطبية.</p>
         </div>
         <div class="card-footer">
@@ -606,7 +723,7 @@
             <span class="card-category">البحث والمال</span>
           </div>
           <h2>محرك البحث Heib12</h2>
-          <div class="en-title">heib12 Search Here — Search Engine</div>
+          <div class="en-title notranslate">heib12 Search Here — Search Engine</div>
           <p>محرك بحث ويب سريع وخفيف للوصول المباشر إلى المعلومات والنتائج من واجهة واحدة.</p>
         </div>
         <div class="card-footer">
@@ -622,7 +739,7 @@
             <span class="card-category">الفن والروابط الرسمية</span>
           </div>
           <h2>الموقع الرسمي للتواصل وتحميل الأعمال الفنية</h2>
-          <div class="en-title">xn--mgbb6b4boif.com</div>
+          <div class="en-title notranslate">xn--mgbb6b4boif.com</div>
           <p>الموقع الرسمي المخصص للتواصل المباشر وتحميل الإصدارات والمقطوعات الموسيقية الأصلية.</p>
         </div>
         <div class="card-footer">
@@ -638,7 +755,7 @@
             <span class="card-category">البرمجة والأدوات</span>
           </div>
           <h2>منصة المحرر الذكي (Gemini)</h2>
-          <div class="en-title">Smart Editor Platform (Gemini)</div>
+          <div class="en-title notranslate">Smart Editor Platform (Gemini)</div>
           <p>بيئة تحرير ذكية مدعومة بتقنيات الذكاء الاصطناعي لصياغة وتنسيق النصوص والأفكار بسرعة.</p>
         </div>
         <div class="card-footer">
@@ -654,7 +771,7 @@
             <span class="card-category">المعرفة والصحة والفضاء</span>
           </div>
           <h2>مختبر الدوائر متحدة المركز والنجوم الكونية</h2>
-          <div class="en-title">Concentric Circles Cosmic Star Lab</div>
+          <div class="en-title notranslate">Concentric Circles Cosmic Star Lab</div>
           <p>محاكاة بصرية وهندسية تفاعلية لاستكشاف التناظر الكوني والدوائر النجمية في المتصفح.</p>
         </div>
         <div class="card-footer">
@@ -670,7 +787,7 @@
             <span class="card-category">الصوتيات والموسيقى</span>
           </div>
           <h2>استوديو الموسيقى بالذكاء الاصطناعي 8900</h2>
-          <div class="en-title">AI Music Studio 8900</div>
+          <div class="en-title notranslate">AI Music Studio 8900</div>
           <p>استوديو متكامل لإنتاج وتجربة الألحان والمؤثرات الموسيقية باستخدام أدوات الذكاء الاصطناعي.</p>
         </div>
         <div class="card-footer">
@@ -686,7 +803,7 @@
             <span class="card-category">المعرفة والصحة والفضاء</span>
           </div>
           <h2>القرآن الكريم — استماع وتحميل</h2>
-          <div class="en-title">The Holy Quran Download and Listen</div>
+          <div class="en-title notranslate">The Holy Quran Download and Listen</div>
           <p>منصة ميسّرة للاستماع إلى تلاوات القرآن الكريم وتحميل السور بجودة عالية وواجهة هادئة.</p>
         </div>
         <div class="card-footer">
@@ -702,7 +819,7 @@
             <span class="card-category">المعرفة والصحة والفضاء</span>
           </div>
           <h2>الصحة — دليلك للأمراض والتغذية وصحة الأطفال</h2>
-          <div class="en-title">Health — Diseases, Nutrition & Children's Health</div>
+          <div class="en-title notranslate">Health — Diseases, Nutrition & Children's Health</div>
           <p>دليل صحي متكامل يغطي التغذية السليمة، الوقاية من الأمراض، والعناية بصحة الأطفال.</p>
         </div>
         <div class="card-footer">
@@ -718,7 +835,7 @@
             <span class="card-category">البرمجة والأدوات</span>
           </div>
           <h2>محرر الأكواد الذكي للجميع</h2>
-          <div class="en-title">An Intelligent Code Editor for Everyone</div>
+          <div class="en-title notranslate">An Intelligent Code Editor for Everyone</div>
           <p>محرر برمجي يعمل مباشرة في المتصفح لكتابة واختبار ومعاينة الأكواد البرمجية بسهولة.</p>
         </div>
         <div class="card-footer">
@@ -734,7 +851,7 @@
             <span class="card-category">الصوتيات والموسيقى</span>
           </div>
           <h2>محوّل الفيديو وضغط وتعديل الوسائط</h2>
-          <div class="en-title">Convert Video to Audio, Reduce Size & Edit Media</div>
+          <div class="en-title notranslate">Convert Video to Audio, Reduce Size & Edit Media</div>
           <p>أداة شاملة لتحويل الفيديو إلى صوت وتقليل حجم الملفات وتعديل الصور والفيديو محلياً على جهازك.</p>
         </div>
         <div class="card-footer">
@@ -750,7 +867,7 @@
             <span class="card-category">الصوتيات والموسيقى</span>
           </div>
           <h2>مستخرج MP3 ومختبر الصوت والفيديو ومعالج الصور</h2>
-          <div class="en-title">MP3 Extractor, Video/Audio Lab & Image Processor</div>
+          <div class="en-title notranslate">MP3 Extractor, Video/Audio Lab & Image Processor</div>
           <p>مختبر وسائط متكامل لاستخراج صوت MP3 وضغط وتحويل الصور ومعالجة ملفات الصوت والفيديو.</p>
         </div>
         <div class="card-footer">
@@ -765,11 +882,12 @@
     </div>
 
     <footer>
-      <p>جميع الحقوق محفوظة &copy; 2026 — بوابة مشاريع <a href="https://github.com/ALFR33" target="_blank" rel="noopener noreferrer">ALFR33</a></p>
+      <p>جميع الحقوق محفوظة &copy; 2026 — بوابة مشاريع <a class="notranslate" href="https://github.com/ALFR33" target="_blank" rel="noopener noreferrer">heib12</a></p>
     </footer>
   </div>
 
   <script>
+    // Search & Category Filtering
     const searchInput = document.getElementById('searchInput');
     const filterButtons = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.card');
@@ -810,6 +928,81 @@
         filterProjects();
       });
     });
+
+    // Global Language Engine (Supports +130 World Languages + Auto RTL/LTR)
+    const rtlLangs = ['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'ug', 'yi'];
+
+    function applyDirection(langCode) {
+      const baseLang = (langCode || 'ar').split('-')[0].toLowerCase();
+      const dir = rtlLangs.includes(baseLang) ? 'rtl' : 'ltr';
+      document.documentElement.setAttribute('dir', dir);
+      document.documentElement.setAttribute('lang', langCode);
+    }
+
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'ar',
+        autoDisplay: false
+      }, 'google_translate_element');
+
+      // Monitor dropdown changes for all world languages
+      const observer = new MutationObserver(() => {
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo && !combo.dataset.bound) {
+          combo.dataset.bound = 'true';
+          combo.addEventListener('change', function () {
+            applyDirection(this.value || 'ar');
+          });
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+
+    function changeLanguage(langCode, dir, btnEl) {
+      document.querySelectorAll('.quick-lang-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      applyDirection(langCode);
+
+      if (langCode === 'ar') {
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo) {
+          combo.value = 'ar';
+          combo.dispatchEvent(new Event('change'));
+        }
+        return;
+      }
+
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) {
+        combo.value = langCode;
+        combo.dispatchEvent(new Event('change'));
+      } else {
+        document.cookie = `googtrans=/ar/${langCode}; path=/`;
+        location.reload();
+      }
+    }
+
+    // Auto-detect browser language if user visits from a non-Arabic browser
+    window.addEventListener('load', () => {
+      const userLang = (navigator.language || navigator.userLanguage || 'ar').toLowerCase();
+      const shortLang = userLang.split('-')[0];
+      if (shortLang && shortLang !== 'ar') {
+        setTimeout(() => {
+          const combo = document.querySelector('.goog-te-combo');
+          if (combo) {
+            const target = Array.from(combo.options).find(o => o.value.toLowerCase() === userLang || o.value.toLowerCase().startsWith(shortLang));
+            if (target) {
+              combo.value = target.value;
+              combo.dispatchEvent(new Event('change'));
+              applyDirection(target.value);
+            }
+          }
+        }, 1200);
+      }
+    });
   </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
