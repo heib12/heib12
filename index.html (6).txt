@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heib12 (Salh Alheib Klel) — Official Developer Hub & Engineering Portfolio</title>
+  <meta name="description" content="Official technical identity, software engineering portfolio, and open-source hub of Salh Alheib Klel (Heib12 / ALFR33)." />
+  <meta name="author" content="Salh Alheib Klel (Heib12)" />
+  <link rel="me" href="https://github.com/heib12" />
+  <link rel="me" href="https://heib12.com" />
+  <style>
+    :root {
+      --bg: #070a10;
+      --surface: #0e131f;
+      --surface-hover: #141c2e;
+      --border: #1e293b;
+      --gold: #e2b857;
+      --gold-dim: rgba(226, 184, 87, 0.14);
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #11192c 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 1.2rem; color: var(--gold); letter-spacing: 0.5px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .top-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: #090c12; border-color: var(--gold); }
+    .btn-gold:hover { background: #f0c96b; color: #090c12; }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(145deg, rgba(20, 28, 46, 0.92), rgba(11, 15, 25, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--green);
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: #fff; margin-bottom: 0.4rem; }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub { color: var(--muted); font-size: 1.05rem; max-width: 780px; margin-bottom: 1.6rem; }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.6rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .meta-box { background: rgba(7, 10, 16, 0.6); border: 1px solid var(--border); padding: 0.85rem 1rem; border-radius: 12px; }
+    .meta-box small { display: block; color: var(--muted); font-size: 0.78rem; margin-bottom: 0.2rem; }
+    .meta-box strong { color: var(--text); font-size: 0.95rem; }
+
+    /* Controls: Search & Filter */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--gold-dim); color: var(--gold); border-color: var(--gold); }
+
+    /* Projects Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(226, 184, 87, 0.55); background: var(--surface-hover); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.75rem; }
+    .cat-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+    .status-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 50px;
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--muted);
+    }
+    .status-live { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+    .status-repo { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+
+    .card h3 { font-size: 1.12rem; color: #fff; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.25rem; flex-grow: 1; }
+    .card-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .card-actions a { font-size: 0.83rem; padding: 0.45rem 0.85rem; }
+
+    /* Citation Box */
+    .citation-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .citation-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 0.9rem; }
+    .citation-header h2 { font-size: 1.15rem; color: var(--gold); }
+    pre {
+      background: #06080d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+    }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Salh Alheib Klel",
+    "alternateName": ["Heib12", "heib12", "ALFR33", "صالح الهيب كليل"],
+    "url": "https://heib12.com",
+    "sameAs": [
+      "https://github.com/heib12",
+      "https://heib12.github.io",
+      "https://huggingface.co/alasod86/salh-alheib-ai-hub"
+    ],
+    "knowsAbout": ["Software Engineering", "heib12-lang", "Audio DSP", "Web Applications", "Search Systems"]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>HEIB12 // TECHNICAL HUB</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="langBtn" onclick="toggleLang()">العربية</button>
+        <a href="https://github.com/heib12?tab=repositories" target="_blank" rel="noopener" class="btn">All Repositories</a>
+        <a href="https://heib12.com" target="_blank" rel="noopener" class="btn btn-gold">heib12.com</a>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge-verified" data-en="✔ Official Verified Technical Identity & Software Hub" data-ar="✔ الهوية التقنية الرسمية ومركز المشاريع الموثّق">✔ Official Verified Technical Identity & Software Hub</div>
+      <h1><span data-en="Salh Alheib Klel" data-ar="صالح الهيب كليل">Salh Alheib Klel</span> — <span>Heib12</span></h1>
+      <p class="hero-sub" data-en="Independent software engineer, creator of heib12-lang, audio DSP tools, and self-contained browser engineering platforms. Consolidated under the official handle Heib12 (formerly ALFR33)." data-ar="مهندس برمجيات مستقل، ومبتكر لغة البرمجة heib12-lang، وأدوات المعالجة الصوتية DSP، والمنصات الهندسية التفاعلية. موحّد تحت المعرّف الرسمي Heib12 (سابقاً ALFR33).">
+        Independent software engineer, creator of heib12-lang, audio DSP tools, and self-contained browser engineering platforms. Consolidated under the official handle Heib12 (formerly ALFR33).
+      </p>
+
+      <div class="top-actions">
+        <a href="https://github.com/heib12" target="_blank" rel="noopener" class="btn btn-gold">GitHub (@heib12)</a>
+        <a href="https://github.com/heib12/heib12-lang" target="_blank" rel="noopener" class="btn">heib12-lang Source</a>
+        <a href="https://huggingface.co/alasod86/salh-alheib-ai-hub" target="_blank" rel="noopener" class="btn">Hugging Face Hub</a>
+      </div>
+
+      <div class="meta-strip">
+        <div class="meta-box">
+          <small data-en="Author & Owner" data-ar="المالك والمطور">Author & Owner</small>
+          <strong>Salh Alheib Klel</strong>
+        </div>
+        <div class="meta-box">
+          <small data-en="Canonical Handle" data-ar="المعرّف الرسمي">Canonical Handle</small>
+          <strong>heib12 (Legacy: ALFR33)</strong>
+        </div>
+        <div class="meta-box">
+          <small data-en="Primary Domain" data-ar="النطاق الرسمي">Primary Domain</small>
+          <strong>heib12.com</strong>
+        </div>
+        <div class="meta-box">
+          <small data-en="License Standard" data-ar="رخصة البرمجيات">License Standard</small>
+          <strong>MIT Open License (2026)</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter -->
+    <div class="controls">
+      <input type="text" id="searchBox" class="search-input" placeholder="Search projects, tools, languages..." oninput="renderProjects()" />
+      <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('all', this)" data-en="All Projects" data-ar="الكل">All Projects</button>
+        <button class="filter-btn" onclick="setFilter('lang', this)" data-en="Languages & Compilers" data-ar="لغات البرمجة">Languages & Compilers</button>
+        <button class="filter-btn" onclick="setFilter('audio', this)" data-en="Audio & Studio" data-ar="الصوتيات والاستوديو">Audio & Studio</button>
+        <button class="filter-btn" onclick="setFilter('web', this)" data-en="Web & Search Tools" data-ar="أدوات الويب والبحث">Web & Search Tools</button>
+        <button class="filter-btn" onclick="setFilter('security', this)" data-en="Security & Systems" data-ar="الأمان والأنظمة">Security & Systems</button>
+      </div>
+    </div>
+
+    <!-- Projects Grid -->
+    <section class="grid" id="projectsGrid"></section>
+
+    <!-- Citation & Ownership -->
+    <section class="citation-card">
+      <div class="citation-header">
+        <h2 data-en="Official Citation & Ownership Record (CITATION.cff)" data-ar="سجل الاقتباس الرسمي والملكية الفكرية">Official Citation & Ownership Record (CITATION.cff)</h2>
+        <button class="btn" onclick="copyCitation()" data-en="Copy Citation" data-ar="نسخ الاقتباس">Copy Citation</button>
+      </div>
+      <pre id="citationText">cff-version: 1.2.0
+title: "heib12-lang & Heib12 Engineering Portfolio"
+author: "Salh Alheib Klel (Heib12 / ALFR33)"
+repository: "https://github.com/heib12"
+website: "https://heib12.com"
+license: "MIT"
+year: 2026</pre>
+    </section>
+
+    <footer>
+      © 2026 Salh Alheib Klel (Heib12 / ALFR33) — Verified Technical Identity & Engineering Portfolio.
+    </footer>
+  </div>
+
+  <script>
+    let currentLang = 'en';
+    let currentFilter = 'all';
+
+    // Smart link handling: auto-verifies live GitHub Pages URLs; falls back cleanly to GitHub Repo/Search if Pages isn't published yet
+    const projects = [
+      {
+        cat: 'lang',
+        tagEn: 'Language & Studio',
+        tagAr: 'لغة برمجة',
+        titleEn: 'heib12-lang & Interactive Playground',
+        titleAr: 'لغة البرمجة heib12-lang والمفسّر التفاعلي',
+        descEn: 'Custom programming language specification, browser-based interpreter, and formal academic citation metadata (CITATION.cff).',
+        descAr: 'مواصفات لغة البرمجة الخاصة، ومفسّر تفاعلي يعمل في المتصفح مع توثيق أكاديمي رسمي.',
+        liveUrl: 'https://heib12.github.io/heib12-lang/',
+        repoUrl: 'https://github.com/heib12/heib12-lang'
+      },
+      {
+        cat: 'lang',
+        tagEn: 'Compiler / Transpiler',
+        tagAr: 'محوّل أكواد',
+        titleEn: 'Heib12 Universal Code Transpiler',
+        titleAr: 'محوّل الأكواد الشامل Heib12',
+        descEn: 'Multi-target code transpilation and syntax transformation utility built for rapid developer workflows.',
+        descAr: 'أداة لتحويل الأكواد البرمجية بين الصيغ واللغات المختلفة بسرعة ودقة.',
+        liveUrl: '',
+        repoUrl: 'https://github.com/heib12?tab=repositories&q=Transpiler'
+      },
+      {
+        cat: 'audio',
+        tagEn: 'Audio DSP Studio',
+        tagAr: 'استوديو صوتي',
+        titleEn: 'Al-Amwaj Professional Studio',
+        titleAr: 'استوديو الأمواج الاحترافي (Al-Amwaj Studio)',
+        descEn: 'Browser-based audio engineering, live microphone DSP chain, parametric EQ, compressor, and WAV mastering suite.',
+        descAr: 'بيئة هندسة صوتية وماسترينغ تعمل في المتصفح مع معالجة حية وتصدير WAV.',
+        liveUrl: 'https://heib12.github.io/Al-Amwaj-Professional-Studio/',
+        repoUrl: 'https://github.com/heib12/Al-Amwaj-Professional-Studio'
+      },
+      {
+        cat: 'audio',
+        tagEn: 'AI & Audio Hub',
+        tagAr: 'هندسة صوتية وذكاء اصطناعي',
+        titleEn: 'AI & Audio Engineering Portfolio',
+        titleAr: 'بورتفوليو الهندسة الصوتية والذكاء الاصطناعي',
+        descEn: 'Technical showcase and datasets for audio DSP, noise/echo removal utilities, and Hugging Face AI models.',
+        descAr: 'معرض تقني لأدوات تنقية الصوت وإزالة الصدى ومشاريع الذكاء الاصطناعي.',
+        liveUrl: 'https://heib12.github.io/salh.alheib.klel/',
+        repoUrl: 'https://huggingface.co/alasod86/salh-alheib-ai-hub'
+      },
+      {
+        cat: 'web',
+        tagEn: 'Search & Catalog',
+        tagAr: 'محرك بحث وفهرس',
+        titleEn: 'Unified Sovereign Search Engine (116,969 Codes)',
+        titleAr: 'محرك البحث الموحد والفهرس الصناعي (116,969 رمز)',
+        descEn: 'High-speed client-side search engine and structured industrial classification catalog.',
+        descAr: 'محرك بحث فائق السرعة وفهرس منظم يضم 116,969 رمزاً صناعياً.',
+        liveUrl: 'https://heib12.github.io/Unified-Sovereign-Search-Engine-and-Catalog-116-969-industrial-codes-/',
+        repoUrl: 'https://github.com/heib12?tab=repositories&q=Search'
+      },
+      {
+        cat: 'web',
+        tagEn: 'Document Utility',
+        tagAr: 'محرر PDF',
+        titleEn: 'heib12 Global PDF Form Editor',
+        titleAr: 'محرر نماذج PDF العالمي',
+        descEn: 'Self-contained browser utility for filling, editing, and exporting PDF documents locally without server uploads.',
+        descAr: 'أداة متكاملة لتعبئة وتحرير وتصدير ملفات PDF مباشرة في المتصفح بخصوصية تامة.',
+        liveUrl: 'https://heib12.github.io/heib12---Global-PDF-Form-Editor/',
+        repoUrl: 'https://github.com/heib12?tab=repositories&q=PDF'
+      },
+      {
+        cat: 'web',
+        tagEn: 'Analytics & Testing',
+        tagAr: 'منصة اختبارات',
+        titleEn: 'Smart & Analytical Testing Platform',
+        titleAr: 'منصة الاختبارات الذكية والتحليلية',
+        descEn: 'Interactive cognitive assessment and analytical testing web application.',
+        descAr: 'تطبيق ويب تفاعلي للاختبارات الذكية والتحليلية وتقييم المهارات.',
+        liveUrl: 'https://heib12.github.io/Smart-and-Analytical-Testing-Platform-Test-Your-Intelligence/',
+        repoUrl: 'https://github.com/heib12?tab=repositories&q=Testing'
+      },
+      {
+        cat: 'web',
+        tagEn: 'Media & Health Tools',
+        tagAr: 'أدوات وسائط وصحة',
+        titleEn: 'Image-Size Tool & Smart Health Assistant',
+        titleAr: 'أداة تعديل الصور والمساعد الصحي الذكي',
+        descEn: 'Client-side image dimension/compression utility alongside an interactive health guidance tool.',
+        descAr: 'أداة لمعالجة وضغط أحجام الصور وتطبيق المساعد الصحي الذكي.',
+        liveUrl: '',
+        repoUrl: 'https://github.com/heib12?tab=repositories'
+      },
+      {
+        cat: 'security',
+        tagEn: 'Security & FinTech',
+        tagAr: 'الأمان والمحفظة',
+        titleEn: 'Heib12 Shield & Integrated E-Wallet',
+        titleAr: 'درع الحماية Shield والمحفظة الإلكترونية المتكاملة',
+        descEn: 'Link-safety verification utilities (com.heib12.shield) and integrated digital wallet architecture.',
+        descAr: 'أدوات فحص أمان الروابط وتطبيق الأمان (com.heib12.shield) وبنية المحفظة الرقمية.',
+        liveUrl: '',
+        repoUrl: 'https://github.com/heib12?tab=repositories'
+      }
+    ];
+
+    function setFilter(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProjects();
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.lang = currentLang;
+      document.getElementById('langBtn').innerText = currentLang === 'en' ? 'العربية' : 'English';
+      document.getElementById('searchBox').placeholder = currentLang === 'en'
+        ? 'Search projects, tools, languages...'
+        : 'ابحث في المشاريع، الأدوات، اللغات...';
+
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerText = el.getAttribute('data-' + currentLang);
+      });
+      renderProjects();
+    }
+
+    async function verifyLiveLinks() {
+      const pills = document.querySelectorAll('[data-check-url]');
+      for (const pill of pills) {
+        const url = pill.getAttribute('data-check-url');
+        const linkBtn = pill.closest('.card').querySelector('.live-btn');
+        if (!url) continue;
+        try {
+          const res = await fetch(url, { method: 'HEAD' });
+          if (res.ok) {
+            pill.className = 'status-pill status-live';
+            pill.innerText = currentLang === 'en' ? '● Live App' : '● تطبيق نشط';
+          } else {
+            throw new Error('Not published');
+          }
+        } catch (e) {
+          // If GitHub Pages isn't enabled on that repo yet, route smoothly to Repo so user never hits 404
+          pill.className = 'status-pill status-repo';
+          pill.innerText = currentLang === 'en' ? 'Repository' : 'مستودع الكود';
+          if (linkBtn) {
+            linkBtn.href = linkBtn.getAttribute('data-repo');
+            linkBtn.innerText = currentLang === 'en' ? 'View Repository' : 'عرض المستودع';
+          }
+        }
+      }
+    }
+
+    function renderProjects() {
+      const q = document.getElementById('searchBox').value.toLowerCase().trim();
+      const grid = document.getElementById('projectsGrid');
+      grid.innerHTML = '';
+
+      const filtered = projects.filter(p => {
+        const matchCat = currentFilter === 'all' || p.cat === currentFilter;
+        const text = (p.titleEn + ' ' + p.titleAr + ' ' + p.descEn + ' ' + p.descAr).toLowerCase();
+        return matchCat && text.includes(q);
+      });
+
+      filtered.forEach(p => {
+        const title = currentLang === 'en' ? p.titleEn : p.titleAr;
+        const desc = currentLang === 'en' ? p.descEn : p.descAr;
+        const tag = currentLang === 'en' ? p.tagEn : p.tagAr;
+        const hasLive = Boolean(p.liveUrl);
+
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="cat-tag">${tag}</span>
+              <span class="status-pill ${hasLive ? '' : 'status-repo'}" ${hasLive ? `data-check-url="${p.liveUrl}"` : ''}>
+                ${hasLive ? (currentLang === 'en' ? 'Checking...' : 'جاري الفحص...') : (currentLang === 'en' ? 'Repository' : 'مستودع الكود')}
+              </span>
+            </div>
+            <h3>${title}</h3>
+            <p>${desc}</p>
+          </div>
+          <div class="card-actions">
+            ${hasLive ? `<a href="${p.liveUrl}" data-repo="${p.repoUrl}" target="_blank" rel="noopener" class="btn btn-gold live-btn">${currentLang === 'en' ? 'Open Live App' : 'فتح التطبيق'}</a>` : ''}
+            <a href="${p.repoUrl}" target="_blank" rel="noopener" class="btn">${currentLang === 'en' ? 'Source / Hub' : 'المصدر / المستودع'}</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      verifyLiveLinks();
+    }
+
+    function copyCitation() {
+      const txt = document.getElementById('citationText').innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        alert(currentLang === 'en' ? 'Citation copied!' : 'تم نسخ سجل الاقتباس!');
+      });
+    }
+
+    renderProjects();
+  </script>
+</body>
+</html>
